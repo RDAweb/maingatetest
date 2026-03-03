@@ -1,0 +1,213 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: radial-gradient(circle at center,#0f2027,#203a43,#000);
+    overflow:hidden;
+    color:white;
+}
+
+.loader-screen{
+    text-align:center;
+    position:relative;
+}
+
+/* ===== GATE ===== */
+
+.gate-wrapper{
+    position:relative;
+    width:360px;
+    height:420px;
+    margin:0 auto;
+}
+
+.gate-arch{
+    position:absolute;
+    width:100%;
+    height:80px;
+    top:-70px;
+    background:linear-gradient(to bottom,#6e4b1f,#3b260f);
+    border-radius:180px 180px 0 0;
+    border:4px solid #2b1a07;
+}
+
+.gate{
+    width:100%;
+    height:100%;
+    position:relative;
+    perspective:1500px;
+}
+
+.door{
+    width:50%;
+    height:100%;
+    position:absolute;
+    top:0;
+    background:
+        repeating-linear-gradient(
+            90deg,
+            #5a3e1b,
+            #5a3e1b 12px,
+            #6e4b1f 12px,
+            #6e4b1f 24px
+        );
+    border:4px solid #2b1a07;
+    transition:transform 2s ease;
+}
+
+.left-door{
+    left:0;
+    transform-origin:left;
+}
+
+.right-door{
+    right:0;
+    transform-origin:right;
+}
+
+.door::after{
+    content:"";
+    position:absolute;
+    width:18px;
+    height:18px;
+    background:gold;
+    border-radius:50%;
+    top:50%;
+    transform:translateY(-50%);
+    box-shadow:0 0 10px gold;
+}
+
+.left-door::after{ right:25px; }
+.right-door::after{ left:25px; }
+
+.open .left-door{
+    transform:rotateY(-120deg);
+}
+
+.open .right-door{
+    transform:rotateY(120deg);
+}
+
+/* ===== LIGHT EFFECT ===== */
+
+.light-rays{
+    position:absolute;
+    top:0;
+    left:50%;
+    transform:translateX(-50%);
+    width:100%;
+    height:100%;
+    background: radial-gradient(circle, rgba(255,255,200,0.8) 0%, rgba(255,255,150,0.4) 50%, transparent 90%);
+    opacity:0;
+    filter:blur(20px);
+    transition:opacity 2s ease;
+    pointer-events:none;
+}
+
+.gate-wrapper.light-on .light-rays{
+    opacity:1;
+}
+
+/* ===== BUTTON ===== */
+
+.enter-container{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    z-index:5;
+}
+
+#enterBtn{
+    padding:15px 40px;
+    font-size:18px;
+    background:linear-gradient(45deg,gold,orange);
+    border:none;
+    border-radius:40px;
+    cursor:pointer;
+    box-shadow:0 0 20px gold;
+    opacity:0;
+    visibility:hidden;
+    transition:opacity 1s ease;
+}
+
+#enterBtn.show{
+    opacity:1;
+    visibility:visible;
+}
+
+#enterBtn:hover{
+    transform:scale(1.1);
+}
+
+/* ===== TEXT FADE SYSTEM ===== */
+
+.hidden{
+    opacity:0;
+    transform:translateY(30px);
+}
+
+.show{
+    opacity:1;
+    transform:translateY(0);
+    transition:all 1.5s ease;
+}
+
+/* Slower fade for premium feel */
+#college.show{
+    transition:all 2s ease;
+}
+
+#dev.show{
+    transition:all 2.5s ease;
+}
+
+#km{
+    font-size:48px;
+    color:gold;
+    text-shadow:0 0 20px gold;
+}
+
+#village{
+    font-size:38px;
+    letter-spacing:3px;
+}
+
+#college, #dev{
+    margin-top:10px;
+    font-size:15px;
+}
+
+/* ===== PROGRESS BAR ===== */
+
+.progress-box{
+    width:320px;
+    height:25px;
+    background:#111;
+    border-radius:20px;
+    margin:25px auto;
+    position:relative;
+}
+
+.progress-bar{
+    height:100%;
+    width:0%;
+    background:linear-gradient(90deg,#00c6ff,#0072ff,#00ffcc);
+    border-radius:20px;
+    transition:width 0.3s;
+}
+
+#progress-text{
+    width:100%;
+    text-align:center;
+    top:2px;
+    font-weight:bold;
+}
